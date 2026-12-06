@@ -27,7 +27,7 @@ export default function SurfaceScene() {
   const selected = useCosmosStore(s => s.selected);
   const setMode = useCosmosStore(s => s.setMode);
   const planet = (selected ?? (planets as Planet[])[3]);
-  const gaseous = planet.type === "gas-giant";
+  const gaseous = planet.type !== "terrestrial";
   return <div className="absolute inset-0">
     <Canvas camera={{ position: [0, 2, 8], fov: 72 }} shadows>
       <ambientLight intensity={gaseous ? .8 : .55} />
